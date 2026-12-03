@@ -481,3 +481,7 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+#other
+www/
+.ionic/

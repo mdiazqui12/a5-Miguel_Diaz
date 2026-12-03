@@ -21,7 +21,14 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
 
-
+Ionic Angular quickstart: https://ionicframework.com/docs/angular/quickstart
+Ionic Storage (IndexedDB): https://github.com/ionic-team/ionic-storage
+Chart.js: https://www.chartjs.org/docs/latest/
+Fontsource (fonts you install): https://fontsource.org/
+Capacitor Local Notifications: https://capacitorjs.com/docs/apis/local-notifications
+Tesseract.js (OCR in the browser): https://github.com/naptha/tesseract.js
+Screen Wake Lock API (for Show Receipt mode): https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API
+capture attribute on file inputs (taking a photo in a mobile browser): https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/capture
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
 

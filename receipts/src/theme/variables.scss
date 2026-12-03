@@ -1,2 +1,109 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+/* ==========================================================
+   Receipt Keeper theme: "receipt paper"
+   warm paper background, ink black text, money green accent,
+   a monospace font for headings and amounts, dashed dividers
+   ========================================================== */
+
+:root {
+  /* primary: money green */
+  --ion-color-primary: #1e8e5a;
+  --ion-color-primary-rgb: 30, 142, 90;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1a7d4f;
+  --ion-color-primary-tint: #35996b;
+
+  /* secondary: highlighter amber */
+  --ion-color-secondary: #f2c14e;
+  --ion-color-secondary-rgb: 242, 193, 78;
+  --ion-color-secondary-contrast: #1f2430;
+  --ion-color-secondary-contrast-rgb: 31, 36, 48;
+  --ion-color-secondary-shade: #d5aa44;
+  --ion-color-secondary-tint: #f3c75f;
+
+  /* the paper and the ink */
+  --paper: #fbf7ef;
+  --paper-card: #fffdf8;
+  --ink: #1f2430;
+  --ink-soft: #5d6370;
+  --perforation: #c9c2b2;
+
+  --ion-background-color: var(--paper);
+  --ion-text-color: var(--ink);
+  --ion-card-background: var(--paper-card);
+  --ion-item-background: var(--paper-card);
+  --ion-toolbar-background: var(--paper);
+  --ion-tab-bar-background: var(--paper);
+
+  /* the monospace font (from the @fontsource/space-mono package) */
+  --receipt-font: 'Space Mono', 'Courier New', monospace;
+}
+
+/* dark mode: a dark "ink" background with cream text, and a lighter green so it stays readable */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #4cc38a;
+    --ion-color-primary-rgb: 76, 195, 138;
+    --ion-color-primary-contrast: #0b1f15;
+    --ion-color-primary-contrast-rgb: 11, 31, 21;
+    --ion-color-primary-shade: #43ac79;
+    --ion-color-primary-tint: #5ec996;
+
+    --paper: #15181e;
+    --paper-card: #1e232b;
+    --ink: #ede9df;
+    --ink-soft: #a8abb4;
+    --perforation: #3a404b;
+  }
+}
+
+/* ---------- Customized components ---------- */
+
+/* headings, store names, and amounts use the receipt font, and body text keeps the readable default */
+h1, h2, h3,
+ion-title,
+.mono {
+  font-family: var(--receipt-font);
+}
+
+/* title bars look like the top of a receipt: paper with a dashed line under it */
+ion-toolbar {
+  --background: var(--paper);
+  --color: var(--ink);
+  --border-width: 0;
+}
+
+ion-header ion-toolbar:last-of-type {
+  border-bottom: 2px dashed var(--perforation);
+}
+
+ion-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* the bottom tab bar has a dashed line on top */
+ion-tab-bar {
+  --border: 0;
+  border-top: 2px dashed var(--perforation);
+}
+
+/* rounded buttons and cards */
+ion-button {
+  --border-radius: 10px;
+  font-weight: 600;
+}
+
+ion-card {
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* a dashed divider that can be used anywhere */
+.perforated {
+  border-top: 2px dashed var(--perforation);
+}
