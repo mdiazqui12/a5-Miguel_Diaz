@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Receipts</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <!--search by store name, date, category, notes, or amount-->
+    <ion-searchbar
+      placeholder="Search by store, date, or amount"
+      [value]="searchText()"
+      [debounce]="100"
+      (ionInput)="searchText.set($any($event).detail.value ?? '')">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="filter-row">
+    <ion-button fill="clear" size="small" [attr.aria-expanded]="showFilters()" (click)="showFilters.set(!showFilters())">
+      Filters @if (activeFilters() > 0) { ({{ activeFilters() }}) }
+    </ion-button>
+    @if (activeFilters() > 0 || searchText()) {
+      <ion-button fill="clear" size="small" (click)="clearAll()">Clear all</ion-button>
+    }
+  </div>
+
+  <!--look up receipts by date range or category-->
+  @if (showFilters()) {
+    <div class="filter-grid">
+      <ion-input type="date" label="From" labelPlacement="stacked" fill="outline"
+                 [value]="fromDate()" (ionInput)="fromDate.set($any($event).detail.value ?? '')"></ion-input>
+      <ion-input type="date" label="To" labelPlacement="stacked" fill="outline"
+                 [value]="toDate()" (ionInput)="toDate.set($any($event).detail.value ?? '')"></ion-input>
+      <ion-select label="Category" labelPlacement="stacked" fill="outline" interface="popover"
+                  [value]="category()" (ionChange)="category.set($any($event).detail.value ?? '')">
+        <ion-select-option value="">All categories</ion-select-option>
+        @for (name of categories; track name) {
+          <ion-select-option [value]="name">{{ name }}</ion-select-option>
+        }
+      </ion-select>
+      <ion-chip [outline]="!pinnedOnly()" (click)="pinnedOnly.set(!pinnedOnly())" role="switch" [attr.aria-checked]="pinnedOnly()">
+        <ion-icon name="star"></ion-icon>
+        <ion-label>Pinned only</ion-label>
+      </ion-chip>
+    </div>
+  }
+
+  @if (results().length > 0) {
+    <p class="hint result-count">{{ results().length }} of {{ totalReceipts() }} receipts</p>
+    @for (item of results(); track item.id) {
+      <app-receipt-card [receipt]="item"></app-receipt-card>
+    }
+  } @else if (loaded()) {
+    <div class="empty-state">
+      @if (totalReceipts() === 0) {
+        <h2>No receipts yet</h2>
+        <p>Tap the + button to save your first receipt.</p>
+      } @else {
+        <h2>No matches</h2>
+        <p>No receipts match your search. Try a different store or date range.</p>
+      }
+    </div>
+  }
+
+  <div class="fab-space"></div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/receipt/new" aria-label="Add a receipt">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
