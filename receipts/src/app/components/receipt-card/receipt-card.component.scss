@@ -1,0 +1,69 @@
+:host {
+  display: block;
+}
+
+.receipt-card {
+  display: flex;
+  align-items: stretch;
+  margin: 8px 16px;
+  background: var(--paper-card);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 10px;
+  border-bottom: 2px dashed var(--perforation);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.color-bar {
+  width: 8px;
+  flex-shrink: 0;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.store {
+  font-weight: 700;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.meta {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.return {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.return.open {
+  color: var(--ion-color-primary);
+}
+
+.pin {
+  align-self: flex-start;
+  margin: 10px 10px 0 0;
+  color: #f2c14e;
+}

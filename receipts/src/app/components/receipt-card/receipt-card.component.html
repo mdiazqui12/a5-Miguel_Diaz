@@ -1,0 +1,19 @@
+<a class="receipt-card" [routerLink]="['/receipt', receipt().id]" [attr.aria-label]="label()">
+  <!--a colored edge shows the category-->
+  <div class="color-bar" [style.background]="color()"></div>
+
+  <div class="main">
+    <div class="top-row">
+      <span class="store mono">{{ receipt().store }}</span>
+      <span class="total mono">{{ totalText() }}</span>
+    </div>
+    <div class="meta">{{ dateText() }} | {{ receipt().category }}</div>
+    @if (returnText()) {
+      <div class="return" [class.open]="returnOpen()">{{ returnText() }}</div>
+    }
+  </div>
+
+  @if (receipt().important) {
+    <ion-icon name="star" class="pin" aria-hidden="true"></ion-icon>
+  }
+</a>
