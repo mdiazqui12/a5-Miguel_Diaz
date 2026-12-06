@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/receipts" text="Cancel"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ editingId ? 'Edit receipt' : 'New receipt' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!--the photo of the receipt: take a new one, or choose one that is already on the phone-->
+  <div class="field">
+    @if (photoUrl()) {
+      <img class="form-photo" [src]="photoUrl()" alt="The photo of your receipt">
+    }
+    <div class="button-row">
+      <ion-button size="small" fill="outline" (click)="cameraInput.click()">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        {{ photoUrl() ? 'Retake photo' : 'Take photo' }}
+      </ion-button>
+      <ion-button size="small" fill="outline" (click)="galleryInput.click()">
+        <ion-icon name="image" slot="start"></ion-icon>
+        Choose photo
+      </ion-button>
+    </div>
+    <!--hidden file inputs: "capture" opens the camera on a phone-->
+    <input #cameraInput type="file" accept="image/*" capture="environment" hidden (change)="onPhotoChosen($event)">
+    <input #galleryInput type="file" accept="image/*" hidden (change)="onPhotoChosen($event)">
+  </div>
+
+  <!--the store name, with saved stores suggested so the receipt lands in the right folder-->
+  <div class="field">
+    <ion-input label="Store" labelPlacement="stacked" fill="outline" placeholder="Target" autocomplete="off"
+               [value]="store()" (ionInput)="onStoreInput($any($event).detail.value ?? '')"></ion-input>
+    @if (suggestions().length > 0) {
+      <div class="chip-row" aria-label="Saved stores">
+        @for (suggestion of suggestions(); track suggestion.key) {
+          <ion-chip (click)="chooseStore(suggestion.name)">
+            <ion-label>{{ suggestion.name }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+    }
+    @if (matchedStore(); as match) {
+      <p class="hint">This receipt will go in your {{ match.name }} folder ({{ match.receipts.length }} saved).</p>
+    } @else if (store().trim()) {
+      <p class="hint">This will start a new store folder.</p>
+    }
+  </div>
+
+  <div class="field">
+    <ion-input label="Total ($)" labelPlacement="stacked" fill="outline" type="number" inputmode="decimal"
+               step="0.01" min="0" placeholder="0.00"
+               [value]="total()" (ionInput)="total.set($any($event).detail.value ?? '')"></ion-input>
+  </div>
+
+  <div class="field">
+    <ion-input label="Date of purchase" labelPlacement="stacked" fill="outline" type="date" [max]="today"
+               [value]="date()" (ionInput)="date.set($any($event).detail.value ?? '')"></ion-input>
+  </div>
+
+  <div class="field">
+    <ion-select label="Category" labelPlacement="stacked" fill="outline" interface="popover"
+                [value]="category()" (ionChange)="onCategoryChange($any($event).detail.value)">
+      @for (name of categories; track name) {
+        <ion-select-option [value]="name">{{ name }}</ion-select-option>
+      }
+    </ion-select>
+  </div>
+
+  <div class="field">
+    <ion-select label="Return window" labelPlacement="stacked" fill="outline" interface="popover"
+                [value]="returnDays()" (ionChange)="returnDays.set($any($event).detail.value)">
+      @for (choice of returnChoices(); track choice.days) {
+        <ion-select-option [value]="choice.days">{{ choice.label }}</ion-select-option>
+      }
+    </ion-select>
+  </div>
+
+  <div class="field">
+    <ion-textarea label="Notes" labelPlacement="stacked" fill="outline" rows="3" placeholder="What did you buy?"
+                  [value]="notes()" (ionInput)="notes.set($any($event).detail.value ?? '')"></ion-textarea>
+  </div>
+
+  <div class="field">
+    <ion-toggle [checked]="important()" (ionChange)="important.set($any($event).detail.checked)">
+      Pin as important
+    </ion-toggle>
+  </div>
+
+  <!--say what is missing, so the person knows why Save is turned off-->
+  @if (formError()) {
+    <p class="error-text" role="alert">{{ formError() }}</p>
+  }
+
+  <ion-button expand="block" [disabled]="!canSave()" (click)="save()">
+    {{ editingId ? 'Save changes' : 'Save receipt' }}
+  </ion-button>
+</ion-content>

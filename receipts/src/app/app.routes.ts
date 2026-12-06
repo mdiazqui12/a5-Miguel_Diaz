@@ -9,6 +9,14 @@ export const routes: Routes = [
         path: 'receipts',
         loadComponent: () => import('./receipts/receipts.page').then((m) => m.ReceiptsPage),
       },
+      {
+        path: 'receipt/new',
+        loadComponent: () => import('./receipt-form/receipt-form.page').then((m) => m.ReceiptFormPage),
+      },
+      {
+        path: 'receipt/:id/edit',
+        loadComponent: () => import('./receipt-form/receipt-form.page').then((m) => m.ReceiptFormPage),
+      },
       { path: '', redirectTo: 'receipts', pathMatch: 'full' },
     ],
   },
