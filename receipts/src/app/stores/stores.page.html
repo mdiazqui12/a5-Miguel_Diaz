@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Stores</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <p class="hint page">Receipts from the same store are kept together in one folder.</p>
+
+  @for (group of stores(); track group.key) {
+    <a class="folder-card" [routerLink]="['/store', group.key]"
+       [attr.aria-label]="group.name + ', ' + group.receipts.length + ' receipts, ' + formatMoney(group.total) + ' spent'">
+      <ion-icon name="folder" class="folder-icon" aria-hidden="true"></ion-icon>
+      <div class="folder-text">
+        <div class="mono folder-name">{{ group.name }}</div>
+        <div class="hint">
+          {{ group.receipts.length }} {{ group.receipts.length === 1 ? 'receipt' : 'receipts' }}
+          | last visit {{ formatDate(group.receipts[0].date) }}
+        </div>
+      </div>
+      <div class="mono folder-total">{{ formatMoney(group.total) }}</div>
+      <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+    </a>
+  } @empty {
+    @if (loaded()) {
+      <div class="empty-state">
+        <h2>No stores yet</h2>
+        <p>Add a receipt and its store folder will show up here.</p>
+      </div>
+    }
+  }
+</ion-content>

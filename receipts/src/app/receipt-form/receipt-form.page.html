@@ -31,7 +31,7 @@
 
   <!--the store name, with saved stores suggested so the receipt lands in the right folder-->
   <div class="field">
-    <ion-input label="Store" labelPlacement="stacked" fill="outline" placeholder="Target" autocomplete="off"
+    <ion-input label="Store" labelPlacement="stacked" fill="outline" placeholder="Store Name" autocomplete="off"
                [value]="store()" (ionInput)="onStoreInput($any($event).detail.value ?? '')"></ion-input>
     @if (suggestions().length > 0) {
       <div class="chip-row" aria-label="Saved stores">

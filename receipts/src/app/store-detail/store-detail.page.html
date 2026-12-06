@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/stores" text="Stores"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ group()?.name ?? 'Store' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (group(); as g) {
+    <!--the totals for this store-->
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">Total spent</div>
+        <div class="value">{{ formatMoney(g.total) }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Receipts</div>
+        <div class="value">{{ g.receipts.length }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Average</div>
+        <div class="value">{{ formatMoney(average()) }}</div>
+      </div>
+    </div>
+
+    <!--spending by month (each bar is a month)-->
+    <h3 class="section-title">Spending by month</h3>
+    <div class="month-bars" role="list">
+      @for (month of months(); track month.label) {
+        <div class="month-column" role="listitem" [attr.aria-label]="month.label + ': ' + formatMoney(month.total)">
+          <span class="bar-value">{{ formatMoney(month.total) }}</span>
+          <div class="bar-area">
+            <div class="bar" [style.height.%]="month.percent"></div>
+          </div>
+          <span class="bar-label">{{ month.label }}</span>
+        </div>
+      }
+    </div>
+
+    <h3 class="section-title">All receipts</h3>
+    @for (item of g.receipts; track item.id) {
+      <app-receipt-card [receipt]="item"></app-receipt-card>
+    }
+  } @else {
+    <div class="empty-state">
+      <h2>Store not found</h2>
+      <p>This store has no saved receipts.</p>
+    </div>
+  }
+</ion-content>

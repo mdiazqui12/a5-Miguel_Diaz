@@ -11,6 +11,10 @@ export const routes: Routes = [
         loadComponent: () => import('./receipts/receipts.page').then((m) => m.ReceiptsPage),
       },
       {
+        path: 'stores',
+        loadComponent: () => import('./stores/stores.page').then((m) => m.StoresPage),
+      },
+      {
         path: '',
         redirectTo: 'receipts',
         pathMatch: 'full',
@@ -34,6 +38,10 @@ export const routes: Routes = [
     //the full screen "show this receipt" mode
     path: 'show/:id',
     loadComponent: () => import('./show-receipt/show-receipt.page').then((m) => m.ShowReceiptPage),
+  },
+  {
+    path: 'store/:key',
+    loadComponent: () => import('./store-detail/store-detail.page').then((m) => m.StoreDetailPage),
   },
   {
     //opening the app goes straight to the receipts tab
