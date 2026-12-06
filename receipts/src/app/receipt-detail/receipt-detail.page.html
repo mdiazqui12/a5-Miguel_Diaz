@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/receipts" text="Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Receipt</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="togglePin()"
+                  [attr.aria-label]="receipt()?.important ? 'Unpin this receipt' : 'Pin this receipt as important'">
+        <ion-icon slot="icon-only" [name]="receipt()?.important ? 'star' : 'star-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (receipt(); as r) {
+    <div class="page">
+      <h1 class="detail-store">{{ r.store }}</h1>
+      <p class="detail-total mono">{{ formatMoney(r.total) }}</p>
+
+      <!--tapping the photo opens the full screen "show receipt" mode-->
+      @if (imageUrl()) {
+        <a [routerLink]="['/show', r.id]" aria-label="Show this receipt full screen">
+          <img class="detail-image" [src]="imageUrl()" [alt]="'Photo of the receipt from ' + r.store">
+        </a>
+      }
+
+      <dl class="detail-list">
+        <div><dt>Date</dt><dd>{{ formatDate(r.date) }}</dd></div>
+        <div><dt>Category</dt><dd>{{ r.category }}</dd></div>
+        @if (r.returnBy) {
+          <div>
+            <dt>Return by</dt>
+            <dd [class.return-open]="returnOpen()">
+              {{ formatDate(r.returnBy) }} {{ returnOpen() ? '' : '(window closed)' }}
+            </dd>
+          </div>
+        }
+        @if (r.notes) {
+          <div><dt>Notes</dt><dd>{{ r.notes }}</dd></div>
+        }
+      </dl>
+
+      <ion-button expand="block" [routerLink]="['/show', r.id]">
+        <ion-icon name="expand" slot="start"></ion-icon>
+        Show receipt
+      </ion-button>
+      <ion-button expand="block" fill="outline" [routerLink]="['/receipt', r.id, 'edit']">Edit</ion-button>
+      <ion-button expand="block" fill="clear" color="danger" (click)="confirmDelete()">Delete receipt</ion-button>
+    </div>
+  } @else if (loaded()) {
+    <div class="empty-state">
+      <h2>Receipt not found</h2>
+      <p>It may have been deleted.</p>
+    </div>
+  }
+</ion-content>

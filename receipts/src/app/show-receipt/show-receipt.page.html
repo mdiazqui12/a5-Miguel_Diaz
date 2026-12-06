@@ -1,0 +1,21 @@
+<ion-content class="show-content">
+  <div class="show-page">
+    <!--a big, easy to reach close button-->
+    <ion-button class="show-close" fill="solid" color="dark" (click)="close()" aria-label="Close the receipt view">
+      <ion-icon slot="start" name="close"></ion-icon>
+      Close
+    </ion-button>
+
+    @if (receipt(); as r) {
+      <!--large black text on white, so it is easy to read across a counter-->
+      <h1 class="show-store">{{ r.store }}</h1>
+      <p class="show-total mono">{{ formatMoney(r.total) }}</p>
+      <p class="show-date">{{ formatDate(r.date) }}</p>
+
+      @if (imageUrl()) {
+        <!--the browser allows pinch to zoom on this photo-->
+        <img class="show-image" [src]="imageUrl()" [alt]="'Photo of the receipt from ' + r.store">
+      }
+    }
+  </div>
+</ion-content>

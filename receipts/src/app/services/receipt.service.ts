@@ -86,6 +86,11 @@ export class ReceiptService {
     const record = await this.run<any>(IMAGE_STORE, 'readonly', (store) => store.get(id));
     return record ? URL.createObjectURL(record.blob) : undefined;
   }
+    //gives back the saved picture itself (used to undo a delete), or undefined if there is none
+  async getImageBlob(id: string): Promise<Blob | undefined> {
+    const record = await this.run<any>(IMAGE_STORE, 'readonly', (store) => store.get(id));
+    return record ? record.blob : undefined;
+  }
 
   // ---------- Database helpers ----------
 
