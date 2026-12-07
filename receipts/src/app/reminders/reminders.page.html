@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/receipts" text="Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Return reminders</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page">
+    <p class="hint">Get a notification before a return window closes, so you never miss a return.</p>
+
+    <div class="field">
+      <ion-toggle [checked]="reminders.enabled()" (ionChange)="onToggle($event)">
+        Remind me before return deadlines
+      </ion-toggle>
+    </div>
+
+    @if (reminders.enabled()) {
+      <div class="field">
+        <ion-select label="Remind me" labelPlacement="stacked" fill="outline" interface="popover"
+                    [value]="reminders.daysBefore()" (ionChange)="reminders.setDaysBefore($any($event).detail.value)">
+          <ion-select-option [value]="1">1 day before</ion-select-option>
+          <ion-select-option [value]="3">3 days before</ion-select-option>
+          <ion-select-option [value]="7">7 days before</ion-select-option>
+        </ion-select>
+        <p class="hint">Reminders show at 9:00 AM.</p>
+      </div>
+    }
+
+    @if (reminders.blocked()) {
+      <p class="error-text" role="alert">
+        Notifications are blocked. Allow them in your browser or phone settings to get reminders.
+      </p>
+    }
+
+    <!--shows a reminder right away, so the feature is easy to see-->
+    <ion-button fill="outline" size="small" (click)="sendTest()">
+      <ion-icon name="notifications" slot="start"></ion-icon>
+      Send a test reminder in 5 seconds
+    </ion-button>
+    @if (testMessage()) {
+      <p class="hint" role="status">{{ testMessage() }}</p>
+    }
+  </div>
+
+  <!--every receipt whose return window is still open-->
+  <h3 class="section-title">Upcoming return deadlines</h3>
+  @for (item of deadlines(); track item.id) {
+    <p class="hint days-left">{{ daysLeftText(item.returnBy) }}</p>
+    <app-receipt-card [receipt]="item"></app-receipt-card>
+  } @empty {
+    <div class="empty-state">
+      <p>No open return windows. When you add a receipt with a return window, it shows up here.</p>
+    </div>
+  }
+</ion-content>

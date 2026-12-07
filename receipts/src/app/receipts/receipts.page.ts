@@ -2,10 +2,10 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonButton, IonInput, IonSelect,
-  IonSelectOption, IonChip, IonLabel, IonIcon, IonFab, IonFabButton
+  IonSelectOption, IonChip, IonLabel, IonIcon, IonFab, IonFabButton, IonButtons
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, star } from 'ionicons/icons';
+import { add, star, notifications  } from 'ionicons/icons';
 import { ReceiptService } from '../services/receipt.service';
 import { ReceiptCardComponent } from '../components/receipt-card/receipt-card.component';
 import { CATEGORIES, Receipt, formatDate } from '../models/receipt';
@@ -15,7 +15,7 @@ import { CATEGORIES, Receipt, formatDate } from '../models/receipt';
   templateUrl: 'receipts.page.html',
   imports: [
     RouterLink, IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonButton, IonInput, IonSelect,
-    IonSelectOption, IonChip, IonLabel, IonIcon, IonFab, IonFabButton, ReceiptCardComponent
+    IonSelectOption, IonChip, IonLabel, IonIcon, IonFab, IonFabButton, ReceiptCardComponent, IonButtons
   ],
 })
 export class ReceiptsPage {
@@ -66,7 +66,7 @@ export class ReceiptsPage {
   });
 
   constructor() {
-    addIcons({ add, star });
+    addIcons({ add, star, notifications });
   }
 
   //everything a person might search for in one receipt: the store, category, notes, date, and amount

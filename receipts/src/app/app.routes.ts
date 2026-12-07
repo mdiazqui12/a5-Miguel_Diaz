@@ -48,6 +48,10 @@ export const routes: Routes = [
     loadComponent: () => import('./store-detail/store-detail.page').then((m) => m.StoreDetailPage),
   },
   {
+    path: 'reminders',
+    loadComponent: () => import('./reminders/reminders.page').then((m) => m.RemindersPage),
+  },
+  {
     //opening the app goes straight to the receipts tab
     path: '',
     redirectTo: 'tabs/receipts',

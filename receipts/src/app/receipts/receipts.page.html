@@ -1,6 +1,11 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Receipts</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/reminders" aria-label="Return reminders">
+        <ion-icon slot="icon-only" name="notifications"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
   <ion-toolbar>
     <!--search by store name, date, category, notes, or amount-->
