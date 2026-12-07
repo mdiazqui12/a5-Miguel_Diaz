@@ -15,6 +15,10 @@ export const routes: Routes = [
         loadComponent: () => import('./stores/stores.page').then((m) => m.StoresPage),
       },
       {
+        path: 'spending',
+        loadComponent: () => import('./spending/spending.page').then((m) => m.SpendingPage),
+      },
+      {
         path: '',
         redirectTo: 'receipts',
         pathMatch: 'full',

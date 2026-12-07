@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Spending</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="label">Total spent</div>
+      <div class="value">{{ formatMoney(grandTotal()) }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">This month</div>
+      <div class="value">{{ formatMoney(monthTotal()) }}</div>
+    </div>
+  </div>
+
+  @if (rows().length > 0) {
+    <!--switch between spending by category and spending by store-->
+    <div class="page">
+      <ion-segment [value]="view()" (ionChange)="view.set($any($event).detail.value)">
+        <ion-segment-button value="category">
+          <ion-label>By category</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="store">
+          <ion-label>By store</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas #chartCanvas role="img" [attr.aria-label]="chartSummary()"></canvas>
+    </div>
+
+    <!--the same numbers as a table, for anyone who cannot see the chart or prefers to read them-->
+    <table class="spending-table">
+      <caption>Spending by {{ view() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ view() === 'category' ? 'Category' : 'Store' }}</th>
+          <th scope="col" class="num">Spent</th>
+          <th scope="col" class="num">Share</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.label) {
+          <tr>
+            <th scope="row"><span class="swatch" [style.background]="row.color"></span>{{ row.label }}</th>
+            <td class="num mono">{{ formatMoney(row.total) }}</td>
+            <td class="num">{{ row.percent.toFixed(0) }}%</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="empty-state">
+      <h2>No spending yet</h2>
+      <p>Add a receipt and your spending charts will show up here.</p>
+    </div>
+  }
+
+</ion-content>
